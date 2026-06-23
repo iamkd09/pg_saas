@@ -31,6 +31,7 @@ INSTALLED_APPS = [
     'tenants',
     'rents',
     'complaints',
+    'dashboard',
 ]
 
 MIDDLEWARE = [
@@ -132,6 +133,7 @@ SPECTACULAR_SETTINGS = {
     'COMPONENT_SPLIT_REQUEST': True,
     'TAGS': [
         {'name': 'Authentication', 'description': 'JWT login and token refresh'},
+        {'name': 'Accounts', 'description': 'User profile and account management'},
         {'name': 'Properties', 'description': 'PG properties scoped to your organization'},
     ],
 }

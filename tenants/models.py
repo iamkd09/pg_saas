@@ -15,6 +15,14 @@ class Tenant(models.Model):
         on_delete=models.CASCADE
     )
 
+    user = models.OneToOneField(
+        'accounts.User',
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='tenant_profile',
+    )
+
     bed = models.OneToOneField(
         Bed,
         on_delete=models.SET_NULL,
@@ -76,6 +84,21 @@ class Tenant(models.Model):
     updated_at = models.DateTimeField(
         auto_now=True
     )
+
+    def save(self, *args, **kwargs):
+
+        if Tenant.objects.filter(
+            bed=self.bed,
+            status="ACTIVE"
+        ).exists():
+            raise ValidationError(
+                "Bed already occupied"
+            )
+        if self.bed:
+            self.bed.status = "OCCUPIED"
+            self.bed.save()
+
+        super().save(*args, **kwargs)
 
     def __str__(self):
         return self.full_name

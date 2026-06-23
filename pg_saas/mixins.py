@@ -1,3 +1,4 @@
+from accounts.permissions import is_super_admin
 from rest_framework.exceptions import PermissionDenied
 
 
@@ -7,8 +8,7 @@ class OrganizationScopedMixin:
     organization_field = 'organization'
 
     def _is_super_admin(self):
-        user = self.request.user
-        return user.is_superuser or getattr(user, 'role', None) == 'SUPER_ADMIN'
+        return is_super_admin(self.request.user)
 
     def get_queryset(self):
         queryset = super().get_queryset()
