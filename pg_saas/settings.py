@@ -124,8 +124,8 @@ SPECTACULAR_SETTINGS = {
     'TITLE': 'PG Management API',
     'DESCRIPTION': (
         'REST API for the PG (Paying Guest) management SaaS platform. '
-        'Authenticate with JWT via `/api/token/` and pass the access token '
-        'as `Authorization: Bearer <token>`.'
+        'Authenticate with JWT via `/api/login/` using username or email, '
+        'and pass the access token as `Authorization: Bearer <token>`.'
     ),
     'VERSION': '1.0.0',
     'SERVE_INCLUDE_SCHEMA': False,
@@ -133,7 +133,14 @@ SPECTACULAR_SETTINGS = {
     'COMPONENT_SPLIT_REQUEST': True,
     'TAGS': [
         {'name': 'Authentication', 'description': 'JWT login and token refresh'},
-        {'name': 'Accounts', 'description': 'User profile and account management'},
-        {'name': 'Properties', 'description': 'PG properties scoped to your organization'},
+        {'name': 'Accounts', 'description': 'User profile, staff management, and account settings'},
+        {'name': 'Admin', 'description': 'Platform admin: organizations, owners, and users'},
+        {'name': 'Notices', 'description': 'Organization announcements for tenants'},
+        {'name': 'Organizations', 'description': 'Organization registration and settings'},
+        {'name': 'Properties', 'description': 'PG properties, rooms, and beds'},
+        {'name': 'Tenants', 'description': 'Tenant management and bed assignment'},
+        {'name': 'Rents', 'description': 'Rent billing and payment tracking'},
+        {'name': 'Complaints', 'description': 'Tenant complaint management'},
+        {'name': 'Dashboard', 'description': 'Role-based homepage data'},
     ],
 }

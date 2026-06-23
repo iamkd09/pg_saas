@@ -6,15 +6,7 @@ from drf_spectacular.views import (
     SpectacularRedocView,
     SpectacularSwaggerView,
 )
-from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
-
-
-@extend_schema(
-    tags=['Authentication'],
-    summary='Obtain JWT access and refresh tokens',
-)
-class TaggedTokenObtainPairView(TokenObtainPairView):
-    pass
+from rest_framework_simplejwt.views import TokenRefreshView
 
 
 @extend_schema(
@@ -29,7 +21,6 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/', include('accounts.urls')),
     path('api/', include('properties.urls')),
-    path('api/login/', TaggedTokenObtainPairView.as_view()),
     path('api/token/refresh/', TaggedTokenRefreshView.as_view()),
     path('api/schema/', SpectacularAPIView.as_view(), name='schema'),
     path('api/docs/', SpectacularSwaggerView.as_view(url_name='schema'), name='swagger-ui'),
@@ -37,4 +28,6 @@ urlpatterns = [
     path("api/", include("tenants.urls")),
     path("api/", include("complaints.urls")),
     path('api/', include('dashboard.urls')),
+    path('api/', include('rents.urls')),
+    path('api/', include('organizations.urls')),
 ]

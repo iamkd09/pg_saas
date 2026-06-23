@@ -1,6 +1,8 @@
+from django.core.exceptions import ValidationError
 from django.db import models
-from properties.models import Bed
+
 from organizations.models import Organization
+from properties.models import Bed
 
 
 class Tenant(models.Model):
@@ -87,13 +89,15 @@ class Tenant(models.Model):
 
     def save(self, *args, **kwargs):
 
-        if Tenant.objects.filter(
-            bed=self.bed,
-            status="ACTIVE"
-        ).exists():
-            raise ValidationError(
-                "Bed already occupied"
+        if self.bed:
+            active_on_bed = Tenant.objects.filter(
+                bed=self.bed,
+                status='ACTIVE',
             )
+            if self.pk:
+                active_on_bed = active_on_bed.exclude(pk=self.pk)
+            if active_on_bed.exists():
+                raise ValidationError('Bed already occupied')
         if self.bed:
             self.bed.status = "OCCUPIED"
             self.bed.save()
